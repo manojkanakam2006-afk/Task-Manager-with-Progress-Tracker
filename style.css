@@ -1,0 +1,169 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* App container */
+.app {
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  width: 450px;
+  max-width: 95%;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Task Input Area */
+.task-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.task-input input, .task-input select, .task-input button {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.task-input input, .task-input select {
+  flex: 1;
+}
+
+.task-input button {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s;
+}
+
+.task-input button:hover {
+  background: #45a049;
+  transform: scale(1.05);
+}
+
+/* Task List */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #fafafa;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 6px solid #ccc;
+  transition: transform 0.2s ease, box-shadow 0.3s;
+}
+
+li:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+li.completed span {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* Meta info */
+.task-meta {
+  font-size: 12px;
+  color: #666;
+  display: flex;
+  justify-content: space-between;
+}
+
+.category-tag {
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: white;
+  font-size: 11px;
+}
+
+/* Category colors */
+.category-Work { background: #3498db; }
+.category-Study { background: #9b59b6; }
+.category-Personal { background: #e67e22; }
+.category-General { background: #7f8c8d; }
+
+/* Buttons inside tasks */
+li .actions {
+  margin-top: 6px;
+}
+
+button.edit, button.delete {
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.3s;
+}
+
+button.edit {
+  background: #3498db;
+  color: white;
+  margin-right: 6px;
+}
+
+button.edit:hover { background: #2980b9; }
+
+button.delete {
+  background: #e74c3c;
+  color: white;
+}
+
+button.delete:hover { background: #c0392b; }
+
+/* Progress bar */
+.progress {
+  margin-top: 20px;
+}
+
+.progress-bar {
+  width: 100%;
+  background: #eee;
+  border-radius: 10px;
+  height: 12px;
+  overflow: hidden;
+}
+
+#progressFill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #4CAF50, #2ecc71);
+  transition: width 0.4s ease;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
